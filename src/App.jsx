@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import RealTimeOperations from "./components/RealTimeOperations";
-import SldInspector from "./components/SldInspector";
-import CampusMap from "./components/CampusMap";
 import ForecastingView from "./components/ForecastingView";
+import CampusMap from "./components/CampusMap";
+import SldInspector from "./components/SldInspector";
+import Campus3DView from "./components/Campus3DView";
 
 export default function App() {
   const [view, setView] = useState("operations");
@@ -13,7 +14,7 @@ export default function App() {
     { id: "forecasting", label: "Forecasting Environment" },
     { id: "map", label: "Campus GIS Map" },
     { id: "slds", label: "Substation SLDs" },
-    { id: "3d", label: "3D View (Later)" },
+    { id: "3d", label: "3D Campus View" },
   ];
 
   return (
@@ -40,7 +41,10 @@ export default function App() {
         }}
       >
         <div style={{ fontWeight: 700, fontSize: "16px" }}>
-          NITW Campus Digital Twin <span style={{ color: "#38bdf8", fontSize: "12px", fontWeight: 500 }}>| React</span>
+          NITW Campus Digital Twin{" "}
+          <span style={{ color: "#38bdf8", fontSize: "12px", fontWeight: 500 }}>
+            | React
+          </span>
         </div>
 
         <nav style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
@@ -69,23 +73,13 @@ export default function App() {
       <main style={{ flex: 1, padding: "16px", overflow: "hidden" }}>
         {view === "operations" && <RealTimeOperations />}
         {view === "forecasting" && <ForecastingView />}
-        {view === "map" && <CampusMap selectedId={selectedNode} onSelect={setSelectedNode} />}
-        {view === "slds" && <SldInspector selectedId={selectedNode} onSelect={setSelectedNode} />}
-        {view === "3d" && (
-          <div
-            style={{
-              height: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#94a3b8",
-              border: "1px dashed #334155",
-              borderRadius: "10px",
-            }}
-          >
-            3D Blender / React Three Fiber viewport will plug in here after the 2D dashboard is verified.
-          </div>
+        {view === "map" && (
+          <CampusMap selectedId={selectedNode} onSelect={setSelectedNode} />
         )}
+        {view === "slds" && (
+          <SldInspector selectedId={selectedNode} onSelect={setSelectedNode} />
+        )}
+        {view === "3d" && <Campus3DView />}
       </main>
     </div>
   );
