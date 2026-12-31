@@ -13,7 +13,8 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-import { TrendingUp, Zap, Sun, ClipboardList, Download, CloudSun, Thermometer, CloudRain, Clock } from "lucide-react";
+import { TrendingUp, Zap, Sun, ClipboardList, Download, CloudSun, Thermometer, CloudRain, Clock, UploadCloud } from "lucide-react";
+import DataUpload from "./DataUpload";
 
 const NITW_LAT = 17.9838;
 const NITW_LON = 79.5318;
@@ -191,7 +192,7 @@ export default function ForecastingView() {
             <h2 style={{ margin: 0, fontSize: "22px" }}>Real Power Demand & Generation Forecasting</h2>
           </div>
 
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
             <button
               type="button"
               onClick={() => setActiveSubTab("power")}
@@ -229,6 +230,25 @@ export default function ForecastingView() {
               }}
             >
               <CloudSun size={15} /> Weather & Irradiance
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveSubTab("upload")}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "8px 14px",
+                borderRadius: "6px",
+                border: "none",
+                background: activeSubTab === "upload" ? "#0284c7" : "#1e293b",
+                color: "#f8fafc",
+                fontSize: "13px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              <UploadCloud size={15} /> Daily Data Upload
             </button>
           </div>
         </div>
@@ -280,7 +300,9 @@ export default function ForecastingView() {
         )}
       </div>
 
-      {activeSubTab === "power" ? (
+      {activeSubTab === "upload" ? (
+        <DataUpload />
+      ) : activeSubTab === "power" ? (
         horizon === "24h" ? (
           <>
             {/* 4 KPI Cards */}
