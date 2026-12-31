@@ -20,7 +20,7 @@ export default function App() {
   return (
     <div
       style={{
-        width: "100vw",
+        width: "100%",
         height: "100vh",
         display: "flex",
         flexDirection: "column",
@@ -30,17 +30,20 @@ export default function App() {
     >
       <header
         style={{
-          height: "58px",
+          minHeight: "58px",
+          flexShrink: 0,
           background: "#0f172a",
           borderBottom: "1px solid #1e293b",
-          padding: "0 20px",
+          padding: "10px 20px",
           display: "flex",
+          flexWrap: "wrap",
           alignItems: "center",
           justifyContent: "space-between",
+          gap: "10px",
           color: "#f8fafc",
         }}
       >
-        <div style={{ fontWeight: 700, fontSize: "16px" }}>
+        <div style={{ fontWeight: 700, fontSize: "16px", whiteSpace: "nowrap" }}>
           NITW Campus Digital Twin{" "}
           <span style={{ color: "#38bdf8", fontSize: "12px", fontWeight: 500 }}>
             | React
@@ -62,6 +65,7 @@ export default function App() {
                 fontWeight: 600,
                 fontSize: "13px",
                 cursor: "pointer",
+                whiteSpace: "nowrap",
               }}
             >
               {tab.label}
@@ -70,7 +74,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main style={{ flex: 1, padding: "16px", overflow: "hidden" }}>
+      <main style={{ flex: 1, minHeight: 0, minWidth: 0, padding: "16px", overflow: "hidden" }}>
         {view === "operations" && <RealTimeOperations />}
         {view === "forecasting" && <ForecastingView />}
         {view === "map" && (
