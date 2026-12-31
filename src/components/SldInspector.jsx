@@ -9,7 +9,7 @@ export default function SldInspector({ selectedId, onSelect }) {
   const activeNode = NETWORK_NODES[selectedId] || NETWORK_NODES.Substation_6;
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: "16px", height: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 320px", gap: "16px", height: "100%" }}>
       <div
         style={{
           background: "#0f172a",
