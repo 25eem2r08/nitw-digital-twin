@@ -282,7 +282,7 @@ export default function Campus3DView({ onOpenSubstation }) {
           zIndex: 10,
         }}
       >
-        <h3 style={{ margin: "0 0 8px", fontSize: "14px" }}>NITW campus – 3D</h3>
+        <h3 style={{ margin: "0 0 8px", fontSize: "14px", color: "#0f172a" }}>NITW campus – 3D</h3>
         <label style={{ display: "block", margin: "3px 0", cursor: "pointer" }}>
           <input type="checkbox" checked={showBuild} onChange={(e) => setShowBuild(e.target.checked)} /> Buildings
         </label>
@@ -317,7 +317,7 @@ export default function Campus3DView({ onOpenSubstation }) {
             zIndex: 10,
           }}
         >
-          <h3 style={{ margin: "0 0 8px", fontSize: "14px" }}>{selectedInfo.title}</h3>
+          <h3 style={{ margin: "0 0 8px", fontSize: "14px", color: "#0f172a" }}>{selectedInfo.title}</h3>
           <table style={{ width: "100%", borderCollapse: "collapse" }}>
             <tbody>
               {selectedInfo.rows.map(([k, v]) => (
